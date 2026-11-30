@@ -475,6 +475,7 @@ model PartyBankAccount {
   branch      String    @db.VarChar(10)
   account     String    @db.VarChar(20)
   accountType String?   @default("corrente") @map("account_type") @db.VarChar(20)
+  pixKey      String?   @map("pix_key") @db.VarChar(255)
   isPrimary   Boolean   @default(false) @map("is_primary")
   approvedBy  String?   @map("approved_by") @db.Uuid
   approvedAt  DateTime? @map("approved_at") @db.Timestamptz
