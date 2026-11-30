@@ -196,6 +196,7 @@ export async function mapCotistaFull(cotistaId: string) {
       bankCode: b.bankCode,
       branch: b.branch,
       account: b.account,
+      pixKey: b.pixKey ?? undefined,
       isPrimary: b.isPrimary,
     })),
     documents: cotista.party.documents.map((d) => ({
@@ -745,6 +746,7 @@ export type PartyBankAccountInput = {
   branch: string;
   account: string;
   accountType?: string;
+  pixKey?: string;
 };
 
 export async function upsertCotistaBankAccount(
@@ -766,6 +768,7 @@ export async function upsertCotistaBankAccount(
         branch: data.branch,
         account: data.account,
         accountType: data.accountType ?? 'corrente',
+        pixKey: data.pixKey?.trim() ? data.pixKey.trim() : null,
         isPrimary: true,
         approvedBy: userId,
         approvedAt: now,

@@ -109,16 +109,18 @@ export const cotistasRouter = router({
     .input(
       z.object({
         id: z.string().uuid(),
-        bankCode: z.string().min(1),
-        branch: z.string().min(1),
-        account: z.string().min(1),
-        accountType: z.string().optional(),
+        bankAccount: z.object({
+          bankCode: z.string().min(1),
+          branch: z.string().min(1),
+          account: z.string().min(1),
+          accountType: z.string().optional(),
+          pixKey: z.string().optional(),
+        }),
       }),
     )
-    .mutation(({ input, ctx }) => {
-      const { id, ...data } = input;
-      return cotistaService.upsertCotistaBankAccount(id, data, ctx.user.id, ctx.ip);
-    }),
+    .mutation(({ input, ctx }) =>
+      cotistaService.upsertCotistaBankAccount(input.id, input.bankAccount, ctx.user.id, ctx.ip),
+    ),
 
   getFimDocuments: permissionProcedure('cotistas.view_kyc')
     .input(z.object({ id: z.string().uuid() }))
